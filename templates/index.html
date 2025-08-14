@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dasbor Laba Rugi Konsolidasi</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Dasbor Laba Rugi Konsolidasi</h1>
+            <p>Unggah file Excel (.xlsx) untuk menampilkan data laba rugi anak perusahaan dan konsolidasinya.</p>
+        </header>
+
+        <section class="upload-section">
+            <form id="upload-form">
+                <input type="file" id="file-input" name="file" accept=".xlsx" required>
+                <button type="submit">Proses File</button>
+            </form>
+            <div id="status-message" class="status"></div>
+        </section>
+
+        <section id="dashboard-content" class="hidden">
+            <h2>Hasil Analisis</h2>
+
+            <div class="chart-container">
+                <h3>Grafik Laba per Anak Perusahaan</h3>
+                <canvas id="profit-chart"></canvas>
+            </div>
+
+            <h3>Rincian Laba Rugi per Anak Perusahaan</h3>
+            <div id="subsidiary-table-container"></div>
+
+            <h3>Laporan Konsolidasi</h3>
+            <div id="consolidated-table-container"></div>
+        </section>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
